@@ -1,106 +1,125 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>GK | Security Portfolio</title>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{font-family:'Segoe UI',sans-serif;background:#0a0f2c;color:#fff;min-height:100vh;}
-
-  /* NAV */
-  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 60px;position:fixed;width:100%;top:0;z-index:100;background:rgba(10,15,44,.85);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08);}
-  .logo{font-size:1.6rem;font-weight:700;color:#fff;}
-  .logo span{color:#e63946;}
-  .nav-links a{color:#ddd;text-decoration:none;margin-left:28px;font-size:.95rem;transition:.2s;}
-  .nav-links a:hover{color:#e63946;}
-
-  /* HERO */
-  .hero{min-height:100vh;display:flex;align-items:center;padding:0 60px;position:relative;overflow:hidden;}
-
-  /* Background image via JS-injected inline style */
-  .hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0;}
-  .hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,8,30,.88) 50%,rgba(10,20,70,.55) 100%);z-index:1;}
-
-  .hero-text{z-index:2;position:relative;max-width:520px;}
-  .hero-text p{font-size:1.1rem;color:#aab4d8;margin-bottom:8px;}
-  .hero-text h1{font-size:3.2rem;font-weight:800;line-height:1.15;margin-bottom:8px;}
-  .hero-text h1 span{color:#e63946;}
-  .hero-text h2{font-size:1.4rem;font-weight:400;color:#aab4d8;margin-bottom:30px;}
-  .hero-text h2 strong{color:#e63946;font-weight:700;}
-  .btn-contact{display:inline-block;padding:13px 34px;background:#e63946;color:#fff;border-radius:5px;font-size:1rem;font-weight:600;text-decoration:none;transition:.2s;}
-  .btn-contact:hover{background:#c1121f;}
-
-  /* STATS */
-  .stats{display:flex;gap:40px;margin-top:40px;}
-  .stat h3{font-size:2rem;font-weight:800;color:#e63946;}
-  .stat p{font-size:.8rem;color:#aab4d8;margin-top:2px;}
-
-  /* SCROLL HINT */
-  .scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#aab4d8;font-size:.8rem;z-index:2;}
-  .scroll-dot{width:8px;height:8px;border-radius:50%;background:#e63946;animation:bounce 1.4s infinite;}
-  @keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(8px);}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="GK Security Hub — daily cyber intelligence, reports, and security resources.">
+  <title>GK | Security Hub</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-0LJ47VHBTR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-0LJ47VHBTR');
-</script>
 <body>
-
-<nav>
-  <div class="logo">Port<span>fo</span>lio.</div>
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="resources.html">Resources</a>
-    <a href="blog.html">Blog</a>
-  </div>
-</nav>
-
-<section class="hero" id="hero">
-  <div class="hero-bg" id="heroBg"></div>
-  <div class="hero-overlay"></div>
-
-  <div class="hero-text">
-    <p>Hello, my name is</p>
-    <h1>Ganesh Krishnan</h1>
-    <h2>And I'm an <strong>Information Security Professional</strong></h2>
-    <a href="https://www.linkedin.com/in/kg13/" target="_blank" class="btn-contact">Contact Me</a>
-    <div class="stats">
-      <div class="stat"><h3>15+</h3><p>Years Experience</p></div>
-      <div class="stat"><h3>15+</h3><p>Certifications</p></div>
-      <div class="stat"><h3>4+</h3><p>Companies</p></div>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="#daily" aria-label="GK Security Hub home">GK <span>|</span> Security Hub</a>
+    <div class="nav-tabs" role="tablist" aria-label="Site sections">
+      <button class="tab active" role="tab" aria-selected="true" aria-controls="daily" data-tab="daily">Daily Brief</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="reports" data-tab="reports">Reports</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="resources" data-tab="resources">Resource</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="about" data-tab="about">About</button>
     </div>
-  </div>
+  </nav>
+</header>
 
-  <div class="scroll-hint">
-    <span>Scroll</span>
-    <div class="scroll-dot"></div>
-  </div>
-</section>
+<main>
+  <section id="daily" class="tab-panel active" role="tabpanel">
+    <div class="hero">
+      <span class="badge">Latest publication</span>
+      <h1>Daily Brief</h1>
+    </div>
+    <div id="latest-report" class="card state-card" aria-live="polite">
+      <p class="muted">Loading the latest report…</p>
+    </div>
+  </section>
 
-<script>
-  // Load the image uploaded by the user and set as background
-  const bg = document.getElementById('heroBg');
-  const sources = [
-    'img/hero-bg.jpg',
-  ];
+  <section id="reports" class="tab-panel" role="tabpanel" hidden>
+    <div class="hero">
+      <span class="badge">Archive</span>
+      <h1>Reports</h1>
+    </div>
+    <div class="card">
+      <label class="search-label" for="report-search">Search reports by filename or title</label>
+      <input id="report-search" class="search-input" type="search" placeholder="Search reports…" autocomplete="off">
+      <p id="report-count" class="muted" aria-live="polite">Loading reports…</p>
+      <div id="report-list" class="file-list"></div>
+    </div>
+  </section>
 
-  function tryLoad(i){
-    if(i >= sources.length) return;
-    const img = new Image();
-    img.onload = () => { bg.style.backgroundImage = `url('${sources[i]}')`; };
-    img.onerror = () => tryLoad(i+1);
-    img.src = sources[i];
-  }
-  tryLoad(0);
-</script>
+  <section id="resources" class="tab-panel" role="tabpanel" hidden>
+    <div class="hero">
+      <span class="badge">Knowledge library</span>
+      <h1>Resource</h1>
+    </div>
+    <div class="card">
+      <label class="search-label" for="resource-search">Search resources by filename</label>
+      <input id="resource-search" class="search-input" type="search" placeholder="Search resources…" autocomplete="off">
+      <p id="resource-count" class="muted" aria-live="polite">Loading resources…</p>
+      <div id="resource-list" class="file-list"></div>
+    </div>
+  </section>
+
+  <section id="about" class="tab-panel" role="tabpanel" hidden>
+    <div class="hero">
+      <span class="badge">Portfolio</span>
+      <h1>About</h1>
+      <p>Information Security & Zero Trust SME | 15+ Years in Enterprise Networks, Cloud Security & GRC | CISSP & CISM Certified</p>
+    </div>
+    <div class="about-layout">
+      <aside class="card about-sidebar">
+        <div class="avatar"><img src="profile/profile.jpg" alt="Ganesh Krishnan" onerror="this.style.display='none'; this.parentElement.classList.add('avatar-fallback');"></div>
+        <h2>Ganesh Krishnan</h2>
+        <p class="muted">MSc Cyber Forensic &amp; Information Security</p>
+        <p class="muted">15+ years experience</p>
+        <a class="button-link" href="https://www.linkedin.com/in/kg13/" target="_blank" rel="noopener noreferrer">Contact Me</a>
+      </aside>
+      <div class="about-content">
+        <article class="card">
+          <h2>Professional Summary</h2>
+          <p>Network and cloud security professional with 15+ years of experience designing, transforming, and securing large-scale enterprise infrastructures across Singapore and global environments. I specialize in bridging deep technical architecture with business risk, regulatory alignment, and operational resilience.</p>
+          <p>I started my career deep in the networking layer — routing, switching, and infrastructure troubleshooting. Over time, that foundation expanded into the broader security ecosystem: firewalls, VPNs, proxies, CASB, SASE, segmentation, load balancing, and Zero Trust architectures. Each layer added a new perspective on how modern enterprises protect their systems while maintaining performance and scalability.</p>
+          <p>Currently serving as a Zscaler ZTNA SME, I lead end-to-end Zero Trust architecture, policy and baseline reviews, audit readiness, and high-severity escalation support. Previously across six-plus years with BP PLC in Singapore, I drove large-scale security transformations—moving legacy VPN and proxy stacks to cloud-delivered Zero Trust and SASE and partnering with cross-functional engineering and leadership teams.</p>
+          <p>Certified in CISSP, CISM, ZDTE, ZDTA and hold an M.Sc. in Cyber Forensics and Information Security.</p>
+          <p>Today, my focus remains on designing secure, scalable architectures that support operational continuity while enabling organizations to move forward with confidence.</p>
+        </article>
+        <article class="card">
+          <h2>Technical Skills</h2>
+          <div class="skills-list">
+            <p><strong>Routing:</strong> OSPF, EIGRP, BGP, HSRP, VRRP, GLBP</p>
+            <p><strong>Switching:</strong> VLANs, VTP, EtherChannel, Spanning Tree, Segmentation</p>
+            <p><strong>Security:</strong> Cisco ASA, FTD, FMC; Palo Alto, Checkpoint, FortiGate, Juniper, VyOS</p>
+            <p><strong>Load Balancers:</strong> F5 LTM/GTM, Netscaler</p>
+            <p><strong>Web Filtering:</strong> Zscaler, Bluecoat, Forcepoint, SASE, SSE, PSE</p>
+            <p><strong>Data Security:</strong> DLP, CASB</p>
+            <p><strong>Cloud:</strong> AWS, Azure</p>
+            <p><strong>DNS:</strong> Dyn, Cloudflare, AWS R53</p>
+            <p><strong>Frameworks:</strong> NIST, ISO 27001, PCI DSS, MAS TRM, ZTNA</p>
+            <p><strong>VPN:</strong> Site-to-Site, GRE Tunnel, SSL VPN, L2TP, PPTP, Remote Access Solution</p>
+            <p><strong>GRC:</strong> Policy Review, Risk Assessment &amp; Mitigation, Gap Analysis, Technical Control Validation, Compliance Monitoring</p>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Credentials</h2>
+          <div class="credential-grid">
+            <span>CISM</span><span>CISSP</span><span>ZDTE</span><span>SSCP</span><span>CompTIA Security+</span>
+            <span>ISC2 CC</span><span>C|EH</span><span>ITIL</span><span></span>RHCSA<span>AZ900</span>
+            <span>CCNP – ASA</span><span>CCNA Security</span><span>CCNA</span><span>PCNSE</span><span>CCSA</span>
+          </div>
+        </article>
+        <article class="card">
+          <h2>Who am I?</h2>
+          <div class="who-grid">
+            <div><h3>Information Security Professional</h3><p>Experienced in designing and deploying robust security solutions with strategic implementation.</p></div>
+            <div><h3>Network Security Proficiency</h3><p>Proficient in firewall, VPN, IDS, proxy and load balancer for resilient network environments.</p></div>
+            <div><h3>Security Practitioner</h3><p>Seasoned in delivering effective security solutions and collaborating across teams.</p></div>
+            <div><h3>Business-Centric</h3><p>Integrates business considerations into decisions, ensuring alignment with organisational objectives.</p></div>
+            <div><h3>Holistic Problem Solver</h3><p>Exceptional ability to approach troubleshooting holistically with unique insights.</p></div>
+            <div><h3>Cyber Security Enthusiast</h3><p>Passionate about advancing cyber defence with continuous learning.</p></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 Ganesh “GK” Krishnan · <a href="https://www.linkedin.com/in/kg13/" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
+<script src="js/app.js"></script>
 </body>
 </html>
