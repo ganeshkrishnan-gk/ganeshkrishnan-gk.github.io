@@ -6,6 +6,9 @@ on:
       - uat
     paths:
       - 'Report/**'
+      - 'scripts/generate_report_catalog.py'
+      - '.github/workflows/report-category.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -13,13 +16,14 @@ permissions:
 jobs:
   update-catalog:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: uat
 
       - name: Generate report catalog
-        run: python3 scripts/generate_catalog.py
+        run: python3 scripts/generate_report_catalog.py
 
       - name: Commit updated catalog
         run: |
@@ -28,5 +32,5 @@ jobs:
           git add reports.json
           git diff --cached --quiet || (
             git commit -m "Auto-update report catalog"
-            git push
+            git push origin uat
           )
