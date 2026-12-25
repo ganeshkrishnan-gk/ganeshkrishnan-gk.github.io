@@ -13,7 +13,7 @@
 const CONFIG = {
   owner: "ganeshkrishnan-gk",
   repo: "ganeshkrishnan-gk.github.io",
-  branch: "main",
+  branch: "uat",
   reportFolder: "Report",
   resourceFolder: "Resource",
   refreshIntervalMs: 5 * 60 * 1000
