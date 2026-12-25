@@ -54,7 +54,21 @@ function renderLatestReport() {
   const latest = sortReports(reports)[0];
   if (!latest) { host.innerHTML = '<p class="muted">No HTML reports found in the Report folder.</p>'; return; }
   const href = encodePath(latest.path);
-  host.innerHTML = `<div class="latest-meta"><span class="badge">Latest report</span><span class="muted">${safe(latest.name)}</span></div><div class="report-frame-wrap"><iframe class="report-frame" title="Latest cyber intelligence report" src="${href}"></iframe></div><p><a class="text-link" href="${href}" target="_blank" rel="noopener noreferrer">Open report in a new tab ↗</a></p>`;
+host.innerHTML = `
+  <div class="report-frame-wrap">
+    <iframe
+      class="report-frame"
+      title="Latest cyber intelligence report"
+      src="${href}">
+    </iframe>
+  </div>
+  <p>
+    <a class="text-link" href="${href}" target="_blank"
+       rel="noopener noreferrer">
+       Open report in a new tab ↗
+    </a>
+  </p>
+`;
 }
 function renderReports(query = $("report-search")?.value || "") {
   const list = $("report-list"), count = $("report-count");
