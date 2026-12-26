@@ -2,6 +2,10 @@
 window.GK_SITE_CATALOG = {
   "reports": [
     {
+      "name": "Cyber_Intelligence_Daily_2026-12-25.html",
+      "path": "Report/2026/12/Cyber_Intelligence_Daily_2026-12-25.html"
+    },
+    {
       "name": "Cyber_Intelligence_Daily_2026-12-26.html",
       "path": "Report/2026/12/Cyber_Intelligence_Daily_2026-12-26.html"
     },
