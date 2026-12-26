@@ -1,5 +1,5 @@
 /* GK | Security Hub - GitHub Pages
- * Reports are loaded from reports.json and stored under Reports/YYYY/MM.
+ * Reports are loaded from reports.json and stored under Report/YYYY/MM.
  * Resource discovery remains on the public GitHub tree API for this reports-only phase.
  */
 const CONFIG = {
@@ -52,22 +52,13 @@ function renderLatestReport() {
   const host = $("latest-report");
   if (!host) return;
   const latest = sortReports(reports)[0];
-  if (!latest) { host.innerHTML = '<p class="muted">No HTML reports found in the Reports archive.</p>'; return; }
+  if (!latest) { host.innerHTML = '<p class="muted">No HTML reports found in the Report archive.</p>'; return; }
   const href = encodePath(latest.path);
-host.innerHTML = `
+  host.innerHTML = `
   <div class="report-frame-wrap">
-    <iframe
-      class="report-frame"
-      title="Latest cyber intelligence report"
-      src="${href}">
-    </iframe>
+    <iframe class="report-frame" title="Latest cyber intelligence report" src="${href}"></iframe>
   </div>
-  <p>
-    <a class="text-link" href="${href}" target="_blank"
-       rel="noopener noreferrer">
-       Open report in a new tab ↗
-    </a>
-  </p>
+  <p><a class="text-link" href="${href}" target="_blank" rel="noopener noreferrer">Open report in a new tab ↗</a></p>
 `;
 }
 function renderReports() {
@@ -149,7 +140,7 @@ async function loadReports() {
   if (!response.ok) throw new Error(`reports.json returned HTTP ${response.status}`);
   const data = await response.json();
   const paths = Array.isArray(data) ? data : (Array.isArray(data.reports) ? data.reports : []);
-  reports = paths.filter(p => typeof p === "string" && /^Reports\/20\d{2}\/(0[1-9]|1[0-2])\/.+\.html?$/i.test(p)).map(path=>({path,name:path.split("/").pop()}));
+  reports = paths.filter(p => typeof p === "string" && /^Report\/20\d{2}\/(0[1-9]|1[0-2])\/.+\.html?$/i.test(p)).map(path=>({path,name:path.split("/").pop()}));
   reports = sortReports(reports);
   renderLatestReport(); renderReports();
   return reports.length;
@@ -167,13 +158,12 @@ async function refreshContent() {
   if(refreshing)return; refreshing=true; setStatus("Loading latest reports…");
   const results=await Promise.allSettled([loadReports(),loadResources()]);
   const reportResult=results[0], resourceResult=results[1];
-  if(reportResult.status==="fulfilled") setStatus(`Reports loaded: ${reportResult.value}. ${resourceResult.status==="fulfilled"?`Resources listed: ${resourceResult.value}.`:`Resource listing unavailable: ${resourceResult.reason.message}`}` , resourceResult.status!=="fulfilled");
+  if(reportResult.status==="fulfilled") setStatus(`Reports loaded: ${reportResult.value}. ${resourceResult.status==="fulfilled"?`Resources listed: ${resourceResult.value}.`:`Resource listing unavailable: ${resourceResult.reason.message}`}`, resourceResult.status!=="fulfilled");
   else setStatus(`Could not load reports: ${reportResult.reason.message}`,true);
   if(resourceResult.status==="rejected") console.error("Resource listing failed:",resourceResult.reason);
   refreshing=false;
 }
 $("resource-search")?.addEventListener("input",e=>renderResources(e.target.value));
-// Reports are organised and catalogued by the Dropbox sync workflow on branch uat.
-// Resource API discovery is retained for the next implementation phase.
+// GitHub Actions regenerates the report catalogs and deploys the refreshed site after Report/ uploads.
 refreshContent();
 setInterval(()=>{if(!document.hidden)refreshContent();},5*60*1000);
