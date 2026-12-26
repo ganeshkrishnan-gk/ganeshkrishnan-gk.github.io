@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build js/catalog.js by scanning Reports/ and Resource/ recursively.
+Build js/catalog.js by scanning Report/ and Resource/ recursively.
 Run from this folder:
     python generate_catalog.py
 This script uses only Python's standard library.
@@ -9,7 +9,7 @@ from pathlib import Path
 import json
 
 ROOT = Path(__file__).resolve().parent
-REPORT_DIR = ROOT / "Reports"
+REPORT_DIR = ROOT / "Report"
 RESOURCE_DIR = ROOT / "Resource"
 OUTPUT = ROOT / "js" / "catalog.js"
 
