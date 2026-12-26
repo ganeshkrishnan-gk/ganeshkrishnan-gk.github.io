@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Cyber Intelligence Daily | Friday, 25 December 2026</title><style>
+
+/* Cyber Intelligence Daily — responsive light-blue theme
+   Designed for comfortable reading on desktop, tablet and mobile. */
+
+:root {
+  --ink: #263b4d;
+  --muted: #64798a;
+  --heading: #285779;
+  --line: #d7e6f0;
+  --paper: #ffffff;
+  --canvas: #f2f7fb;
+  --header: #e3f1fa;
+  --table-head: #eaf4fa;
+  --blue-soft: #edf6fc;
+  --blue-accent: #b9d9ec;
+  --blue-strong: #4c8db5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.site-header {
+  padding: 30px 22px 24px;
+  text-align: center;
+  background: var(--header);
+  border-bottom: 2px solid var(--blue-accent);
+}
+
+.site-header h1 {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(26px, 4vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.report-date {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.report {
+  width: min(100% - 36px, 1120px);
+  margin: 24px auto 44px;
+}
+
+.report-content {
+  padding: 34px 42px 44px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 5px 22px rgba(40, 87, 121, 0.06);
+}
+
+h2 {
+  margin: 36px 0 15px;
+  padding-bottom: 9px;
+  color: var(--heading);
+  font-size: 23px;
+  line-height: 1.3;
+  border-bottom: 2px solid var(--blue-accent);
+  break-after: avoid;
+}
+
+h2:first-child {
+  margin-top: 4px;
+}
+
+h3 {
+  margin: 24px 0 9px;
+  color: #356b8d;
+  font-size: 18px;
+  line-height: 1.4;
+  break-after: avoid;
+}
+
+h4 {
+  margin: 19px 0 8px;
+  color: #356b8d;
+  font-size: 15px;
+}
+
+p {
+  margin: 9px 0 13px;
+}
+
+strong {
+  color: #285779;
+}
+
+ul, ol {
+  padding-left: 1.4em;
+}
+
+li {
+  margin: 4px 0;
+}
+
+.table-wrap {
+  width: 100%;
+  margin: 14px 0 22px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+th {
+  padding: 11px 13px;
+  text-align: left;
+  vertical-align: top;
+  background: var(--table-head);
+  color: #315d78;
+  font-weight: 700;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--blue-accent);
+}
+
+td {
+  padding: 10px 13px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+tbody tr:nth-child(even) td {
+  background: #f8fbfd;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.takeaway {
+  margin: 14px 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--blue-strong);
+  background: var(--blue-soft);
+  border-radius: 4px;
+}
+
+/* Consistent pale-blue incident headings; no coloured story bands. */
+.story-heading {
+  padding: 8px 11px;
+  border-radius: 4px;
+  background: var(--blue-soft);
+}
+.incident { background: transparent !important; }
+
+
+.news-indicators {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 14px auto 0;
+  max-width: 900px;
+}
+
+.news-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #f6fbfe;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.news-indicator strong {
+  color: var(--heading);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-footer {
+  padding: 0 15px 24px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+
+/* Small presentation toolbar */
+.report-toolbar {
+  width: min(100% - 36px, 1120px);
+  margin: 12px auto -8px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+.toolbar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 7px 12px;
+  border: 1px solid var(--blue-accent);
+  border-radius: 7px;
+  background: #f5faff;
+  color: var(--heading);
+  font: 600 13px/1.2 Inter, "Segoe UI", Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.toolbar-button:hover { background: #e5f3fc; }
+.toolbar-button:focus-visible { outline: 3px solid #79b8df; outline-offset: 2px; }
+.toolbar-button span[aria-hidden="true"] { font-size: 16px; line-height: 1; }
+
+/* Tablet */
+@media (max-width: 900px) {
+  .report {
+    width: min(100% - 28px, 100%);
+    margin: 18px auto 32px;
+  }
+
+  .report-content {
+    padding: 28px 26px 34px;
+  }
+  .report-toolbar { width: min(100% - 28px, 100%); }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+    line-height: 1.62;
+  }
+
+  .site-header {
+    padding: 23px 15px 19px;
+  }
+  .report-toolbar { width: calc(100% - 20px); margin: 10px auto 0; gap: 6px; }
+  .toolbar-button { min-height: 34px; padding: 7px 9px; font-size: 12px; }
+
+  .site-header h1 {
+    font-size: clamp(23px, 7vw, 29px);
+  }
+
+  .report-date {
+    font-size: 13px;
+  }
+
+  .report {
+    width: 100%;
+    margin: 0 auto 24px;
+    padding: 12px 10px 0;
+  }
+
+  .report-content {
+    padding: 21px 15px 28px;
+    border-radius: 8px;
+  }
+
+  h2 {
+    margin-top: 29px;
+    font-size: 19px;
+  }
+
+  h3 {
+    margin-top: 21px;
+    font-size: 16px;
+  }
+
+  h4 {
+    font-size: 14px;
+  }
+
+  p, li {
+    overflow-wrap: anywhere;
+  }
+
+  .table-wrap {
+    margin: 12px 0 18px;
+  }
+
+  table {
+    min-width: 620px;
+    font-size: 13px;
+  }
+
+  th, td {
+    padding: 9px 10px;
+  }
+
+  .takeaway {
+    padding: 10px 12px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .report-content {
+    padding: 18px 12px 24px;
+  }
+
+  body {
+    font-size: 14px;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+}
+
+/* Print / PDF */
+@page {
+  size: A4;
+  margin: 15mm 14mm 16mm;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+
+  .report-toolbar { display: none !important; }
+
+  .site-header {
+    padding: 8mm 8mm 7mm;
+    background: var(--header) !important;
+    border-bottom: 2px solid var(--blue-accent);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .site-header h1 {
+    font-size: 23pt;
+  }
+
+  .report {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .report-content {
+    padding: 7mm 5mm;
+    border: 0;
+    box-shadow: none;
+  }
+
+  h2 {
+    margin-top: 8mm;
+    font-size: 15pt;
+  }
+
+  h3 {
+    margin-top: 6mm;
+    font-size: 11.5pt;
+  }
+
+  .table-wrap {
+    overflow: visible;
+    break-inside: avoid;
+  }
+
+  table {
+    width: 100%;
+    min-width: 0;
+    font-size: 8.5pt;
+  }
+
+  th, td {
+    padding: 6px 7px;
+  }
+
+  th {
+    background: var(--table-head) !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  tbody tr:nth-child(even) td {
+    background: #f8fbfd !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+h2, h3 {
+    break-after: avoid;
+  }
+}
+
+
+/* v2 report refinements */
+.assessment-field { margin: 7px 0; padding-left: 12px; border-left: 3px solid var(--blue-accent); }
+.assessment-field strong { color: var(--heading); }
+.numbered-lines { margin: 8px 0 16px; padding-left: 1.55em; }
+.numbered-lines li { margin: 6px 0; padding-left: 3px; }
+.story-heading { display: block; padding: 8px 11px; background: var(--blue-soft) !important; border-radius: 4px; }
+.report-toolbar { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; padding:12px 16px; background:#fff; border-bottom:1px solid var(--line); }
+.toolbar-button { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); border-radius:6px; padding:7px 12px; background:#f6fbfe; color:var(--heading); font:600 13px/1.2 inherit; text-decoration:none; cursor:pointer; }
+.toolbar-button:hover { background:var(--blue-soft); }
+/* Readability refinements */
+.assessment-title {
+  font-size: 17px;
+  line-height: 1.4;
+  margin-top: 22px;
+  margin-bottom: 11px;
+}
+.pattern-card {
+  margin: 16px 0 20px;
+  padding: 12px 16px 10px;
+  background: var(--blue-soft);
+  border-left: 4px solid var(--blue-strong);
+  border-radius: 4px;
+}
+.pattern-card h3 {
+  margin: 2px 0 10px;
+}
+.pattern-card p {
+  margin: 8px 0;
+}
+@media (max-width: 640px) {
+  .assessment-title { font-size: 16px; }
+  .pattern-card { padding: 10px 12px 8px; margin: 13px 0 17px; }
+}
+@media print {
+  .pattern-card { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+@media print { .report-toolbar { display:none !important; } .assessment-field { break-inside:avoid; } }
+
+/* Standard pattern grouping and assessment hierarchy */
+.assessment-title { font-size:17px; line-height:1.4; margin-top:22px; margin-bottom:11px; }
+.assessment-field { margin:7px 0; padding:8px 12px; border-left:3px solid var(--blue-accent); background:#f8fbfd; }
+.assessment-field strong { color:var(--heading); }
+.numbered-lines { margin:8px 0 16px; padding-left:1.55em; }
+.numbered-lines li { margin:6px 0; padding-left:3px; }
+.story-heading { display:block; padding:8px 11px; background:var(--blue-soft); border-radius:4px; }
+.report-toolbar { display:flex; justify-content:center; flex-wrap:wrap; gap:8px; padding:12px 16px; background:#fff; border-bottom:1px solid var(--line); }
+.toolbar-button { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); border-radius:6px; padding:7px 12px; background:#f6fbfe; color:var(--heading); font:600 13px/1.2 Arial,sans-serif; text-decoration:none; cursor:pointer; }
+.toolbar-button:hover { background:var(--blue-soft); }
+.pattern-card { margin:16px 0 20px; padding:12px 16px 10px; background:var(--blue-soft); border-left:4px solid var(--blue-strong); border-radius:4px; }
+.pattern-card h3 { margin:2px 0 10px; }
+.pattern-card p { margin:8px 0; }
+@media(max-width:640px){ .assessment-title{font-size:16px;} .assessment-field{padding:7px 10px;} .pattern-card{padding:10px 12px 8px;margin:13px 0 17px;} .report-toolbar{position:static;} }
+@media print { .report-toolbar{display:none!important;} .pattern-card,.assessment-field{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact;} }
+
+</style></head>
+<body><header class="site-header"><h1>Cyber Intelligence Daily</h1><p class="report-date">Friday, 25 December 2026</p><div aria-label="Daily news counts" class="news-indicators" id="news-indicators"><span class="news-indicator" data-counter="breach"><strong>0</strong> Data breaches</span><span class="news-indicator" data-counter="exposure"><strong>0</strong> Data exposures</span><span class="news-indicator" data-counter="vulnerability"><strong>0</strong> Vulnerabilities disclosed</span></div></header>
+<nav aria-label="Report controls" class="report-toolbar">
+<a class="toolbar-button" href="#section-1"><span aria-hidden="true">☷</span> Contents</a>
+<button class="toolbar-button" onclick="window.print()" type="button"><span aria-hidden="true">⎙</span> Print / PDF</button>
+<button class="toolbar-button" onclick="window.scrollTo({top:0,behavior:'smooth'})" type="button" aria-label="Back to top">↑</button>
+</nav>
+<main class="report"><article class="report-content">
+<h2 id="section-1">1. Executive Threat Dashboard</h2>
+<p><strong>Reporting boundary:</strong> 25 December 2026 (Singapore calendar date). Because public incident disclosures were limited during the holiday period, this report also includes material published on 24 December within the preceding 24–48-hour extension. Incident occurrence, discovery, disclosure and publication dates are distinguished below. Information is restricted to what was publicly available by the 25 December reporting cut-off. Report generated 26 December 2026 (SGT).</p>
+<div class="table-wrap"><table><thead><tr><th>Incident</th><th>Attack category</th><th>Exploitation / exposure status</th><th>Defensive opportunity</th></tr></thead><tbody>
+<tr><td>ScyllaDB Cloud</td><td>Cloud control-plane compromise / credential theft</td><td>Unauthorized control-plane access; 11 customers affected; exfiltration observed on a small set of clusters</td><td>Short-lived credentials, CI/CD isolation, cloud audit monitoring and network-rule drift detection</td></tr>
+<tr><td>Korea Customs Service</td><td>Public-sector web-system intrusion / potential data exposure</td><td>Approximately 860,000 people potentially affected; scope and exfiltration still under investigation</td><td>Session and API monitoring, data minimisation, egress controls and evidence-led incident scoping</td></tr>
+<tr><td>AMED online assessment system</td><td>Unauthorized access / research-data exfiltration</td><td>About 156,000 submitted files confirmed taken; related database information considered highly likely exposed</td><td>Privileged access boundaries, file-access telemetry, outbound monitoring and tested containment</td></tr>
+<tr><td>Tokyo Gas Facility Service supplier environment</td><td>Third-party cloud ransomware incident</td><td>About 655,000 customer and employee records potentially leaked; email content still under investigation</td><td>Supplier assurance, data-flow minimisation, incident-notification evidence and recovery testing</td></tr>
+<tr><td>PaperCut NG/MF</td><td>Active exploitation of internet-reachable print-management servers</td><td>Vendor reports targeted exploitation; technical CVEs and fixes were scheduled for 29 December</td><td>Remove internet exposure, restrict administration to VPN and prepare prompt patching</td></tr>
+</tbody></table></div>
+
+<h2 id="section-2">2. Five Detailed Incident Deep Dives</h2>
+
+<section class="incident" data-news-position="1" data-news-story="true" data-news-type="breach exposure"><h3 class="story-heading">1. ScyllaDB Cloud compromise exposed customer data, credentials and private source code</h3>
+<p><strong>Incident overview:</strong> ScyllaDB’s managed database cloud control plane was accessed without authorization between 16 and 19 December 2026. SecurityWeek’s 24 December report described an SSRF weakness in an internet-accessible internal build-monitoring endpoint that enabled theft of a Jenkins administrator token and credentials, followed by access to private repositories and the production control plane. ScyllaDB said 11 customers were affected and that data exfiltration was observed on a small number of clusters; it reported no evidence of customer data tampering. The company detected the activity on 18 December, observed renewed access on 19 December and rotated credentials and secrets.</p>
+<p><strong>Organization / industry:</strong> ScyllaDB, managed database and cloud services. <strong>Jurisdiction:</strong> Global customer footprint; affected customer jurisdictions were not fully disclosed. <strong>Incident window:</strong> 16–19 December (UTC). <strong>Discovery:</strong> 18 December. <strong>Public disclosure:</strong> 19 December, with further technical reporting on 24 December. <strong>Status at cut-off:</strong> Containment and broad credential rotation reported; customer-level review and remediation continued.</p>
+<h4>Security control framework mapping</h4><div class="table-wrap"><table><thead><tr><th>Framework</th><th>Control and meaning</th><th>Relevance and defensive application</th></tr></thead><tbody>
+<tr><td>ISO/IEC 27001:2022 Annex A 8.8 – Management of technical vulnerabilities</td><td>Identify, assess and remediate technical weaknesses across systems and services.</td><td>Review the internal build-monitoring endpoint’s exposure and SSRF protections; require security review before internal tooling is made internet-reachable.</td></tr>
+<tr><td>ISO/IEC 27001:2022 Annex A 5.15 – Access control; A.8.15 – Logging</td><td>Restrict access to authorized identities and retain suitable event records.</td><td>Use narrowly scoped, short-lived CI credentials; correlate Jenkins, GitHub, cloud IAM and Kubernetes audit events.</td></tr>
+<tr><td>NIST CSF 2.0 PR.AA – Identity Management, Authentication and Access Control; DE.CM – Continuous Monitoring</td><td>Manage identities and permissions; monitor systems and networks for adverse events.</td><td>Enforce issuer-side revocation, least privilege, credential rotation and alerts on unexpected cloud roles, keys and security-group changes.</td></tr>
+<tr><td>CIS Controls v8.1 6 – Access Control Management; 8 – Audit Log Management; 12 – Network Infrastructure Management</td><td>Control access, collect and review logs, and securely manage network infrastructure.</td><td>Centralise immutable audit logs and alert on newly created identities, changed trust policies and unplanned network access.</td></tr>
+</tbody></table></div>
+<h4>Attack analysis</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Technique / assessment</th><th>Incident relevance</th></tr></thead><tbody>
+<tr><td>MITRE ATT&amp;CK</td><td>T1190 – Exploit Public-Facing Application; T1078 – Valid Accounts</td><td>The reported SSRF issue affected an internet-accessible endpoint; stolen Jenkins and production credentials were subsequently used. These mappings follow the reported sequence and do not imply other unreported techniques.</td></tr>
+<tr><td>Cyber Kill Chain</td><td>Exploitation; Actions on Objectives</td><td>The attacker exploited an exposed service and later accessed customer-cluster information and private source repositories. Other intermediate phases are not fully established by public reporting.</td></tr>
+<tr><td>STRIDE</td><td>Elevation of Privilege; Information Disclosure; Tampering</td><td>Privileged tokens and production credentials enabled broader access; customer data and source code were read; unauthorized firewall and identity changes were reported. ScyllaDB said it had no evidence of customer data tampering.</td></tr>
+</tbody></table></div>
+<h4 class="assessment-title">Security control gap assessment</h4>
+<p class="assessment-field"><strong>Potential concern:</strong> An internal build-monitoring service may have had an internet-reachable request path that permitted server-side request forgery.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> SecurityWeek reported that the attacker exploited an SSRF weakness in an internet-accessible endpoint and obtained a Jenkins administrator token.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Historical endpoint exposure records, source and deployment configurations, reverse-proxy and application logs, SSRF test results, and the service’s approved network destinations.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.8.8 – Management of technical vulnerabilities; NIST CSF 2.0 PR.PS – Platform Security.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Remove unnecessary internet exposure, enforce strict destination allowlists for server-side requests, isolate build-monitoring workloads and test internal services for SSRF paths before production release.</p>
+<p class="assessment-field"><strong>Potential concern:</strong> Long-lived Jenkins or downstream credentials may have remained valid after being removed from the original secret store.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> ScyllaDB’s public timeline states that the actor returned on 19 December using credentials removed from Jenkins but not yet revoked at their issuers.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Credential inventory, issuer-side revocation timestamps, token lifetime and scope, Jenkins credential-use logs, GitHub token audit events and cloud role-assumption history.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.5.16 – Identity management; NIST SP 800-53 IA-5 – Authenticator Management and AC-6 – Least Privilege.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Prefer short-lived workload identities, maintain a central credential inventory and revoke compromised credentials at the issuing service—not only in the original secret store.</p>
+<p class="assessment-field"><strong>Potential concern:</strong> Cloud firewall, IAM and security-group changes may not have been detected before they enabled access to customer clusters.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> ScyllaDB said it discovered unexpected security-group entries and removed rules added by the attacker; the company later rotated cloud, service and database credentials.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> CloudTrail or equivalent audit exports, security-group history, IAM key and policy changes, alert timelines, customer-cluster connection logs and incident-response escalation records.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.8.15 – Logging and A.8.16 – Monitoring activities; CIS Control 8 – Audit Log Management.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Alert on new cloud identities, role trust changes, network allowlist additions and unusual cross-account activity; route high-confidence alerts to responders with authority to revoke access immediately.</p>
+<p><strong>GPT Opinion: Defensive recommendations</strong></p><ol class="numbered-lines"><li>Separate CI/CD control planes from production data planes using distinct identities, network paths and approval boundaries.</li><li>Replace static secrets with short-lived, audience-restricted workload credentials and automate issuer-level revocation.</li><li>Record and continuously review cloud IAM, firewall, security-group and repository permission changes.</li><li>Run incident exercises that test whether all downstream tokens can be revoked quickly after a CI platform compromise.</li></ol>
+<p class="takeaway"><strong>Security Architect takeaway:</strong> A development or build service can become a path into production when its identity and network boundaries are not isolated. Design CI/CD as a privileged production dependency, not as a low-risk internal utility.</p></section>
+
+<section class="incident" data-news-position="2" data-news-story="true" data-news-type="exposure"><h3 class="story-heading">2. South Korea’s Customs Service investigates potential exposure of traveller declaration data</h3>
+<p><strong>Incident overview:</strong> The Korea Customs Service said on 25 December that an attack against its online traveller customs declaration website may have exposed personal information associated with an estimated 860,000 people. Yonhap reported that the agency detected unusual access on 22 December and blocked the suspicious activity. The potentially affected records span about five years and include names, dates of birth, the first three digits of passport numbers and accompanying-family counts. The agency was still investigating the full scope and circumstances at the reporting cut-off. It described the attack as AI-assisted, but public technical evidence explaining that attribution had not been released.</p>
+<p><strong>Organization / industry:</strong> Korea Customs Service, public-sector border and customs services. <strong>Country:</strong> South Korea. <strong>Incident detection:</strong> 22 December. <strong>Disclosure / publication:</strong> 25 December (Korea Customs Service statement reported by Yonhap at 16:44 local time). <strong>Status at cut-off:</strong> Suspicious access blocked; extent of potential exposure under investigation; notifications sent to people who may be affected.</p>
+<h4>Security control framework mapping</h4><div class="table-wrap"><table><thead><tr><th>Framework</th><th>Control and meaning</th><th>Relevance and defensive application</th></tr></thead><tbody>
+<tr><td>ISO/IEC 27001:2022 A.8.12 – Data leakage prevention; A.8.15 – Logging</td><td>Apply measures to prevent unauthorized disclosure and retain records of security-relevant activity.</td><td>Review which traveller fields the website returned, how bulk access was constrained and whether response or export activity was logged.</td></tr>
+<tr><td>NIST CSF 2.0 DE.CM – Continuous Monitoring; DE.AE – Adverse Event Analysis</td><td>Monitor systems and analyse events to understand potential attacks and impact.</td><td>Correlate web, application, identity, API gateway and outbound traffic logs to establish accessed records and whether information left the environment.</td></tr>
+<tr><td>CIS Controls v8.1 3 – Data Protection; 8 – Audit Log Management</td><td>Inventory and protect sensitive data; collect and review audit logs.</td><td>Minimise exposed personal data, set access thresholds and preserve complete logs for the affected five-year data window.</td></tr>
+</tbody></table></div>
+<h4>Attack analysis</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Technique / assessment</th><th>Incident relevance</th></tr></thead><tbody>
+<tr><td>MITRE ATT&amp;CK</td><td>Not established from available reporting</td><td>The public statement and Yonhap report do not disclose the access vector, exploit, malware or credential technique. The agency’s AI-assisted description is not sufficient to assign an ATT&amp;CK technique.</td></tr>
+<tr><td>Cyber Kill Chain</td><td>Not established from available reporting</td><td>Unusual access and blocking are reported, but the sequence of initial access, execution and data collection has not been published.</td></tr>
+<tr><td>STRIDE</td><td>Information Disclosure</td><td>The reported concern is possible unauthorized access to traveller personal information. Whether data was exfiltrated remains under investigation.</td></tr>
+</tbody></table></div>
+<h4 class="assessment-title">Security control gap assessment</h4>
+<p class="assessment-field"><strong>Potential concern:</strong> The traveller declaration application may have permitted an unauthorized party to access records beyond the legitimate transaction or user context.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> The agency detected unusual website access on 22 December and reported that information relating to an estimated 860,000 people may have been exposed.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Web and API gateway logs, session records, request-rate and pagination histories, database query logs, identity-provider logs and a list of records returned to each suspicious session.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> NIST CSF 2.0 PR.AA – Identity Management, Authentication and Access Control; ISO/IEC 27001:2022 A.8.3 – Information access restriction.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Enforce transaction-scoped authorization, rate limits and server-side access checks; block bulk retrieval patterns and verify that each session can access only its own declaration records.</p>
+<p class="assessment-field"><strong>Potential concern:</strong> Personal data fields retained over multiple years may have increased the scale of potential exposure.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> Yonhap reported that the potentially affected data set covers about five years and contains names, dates of birth, partial passport numbers and family-member counts.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Data-retention schedules, record-level access logs, field-level API response samples, minimisation assessments and evidence of deletion or archival controls.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.5.34 – Privacy and protection of personal identifiable information; CIS Control 3 – Data Protection.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Retain personal data only for a justified operational period, return only fields necessary for each transaction and mask sensitive attributes in user-facing and support interfaces.</p>
+<p class="assessment-field"><strong>Potential concern:</strong> Monitoring may not have identified suspicious access until after an extended or repeated sequence.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> The agency said unusual access was detected and blocked on 22 December; public reporting does not establish when the first suspicious request occurred or what alert triggered the response.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Detection-rule history, alert timestamps, log-retention coverage, threat-hunting results, incident escalation records and records of earlier failed or successful requests.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> NIST CSF 2.0 DE.CM – Continuous Monitoring; CIS Control 8 – Audit Log Management.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Monitor anomalous query volume, unusual geographic or device patterns, sequential record enumeration and disproportionate data responses; preserve raw evidence before rotation.</p>
+<p><strong>GPT Opinion: Defensive recommendations</strong></p><ol class="numbered-lines"><li>Prioritise evidence collection over assumptions about the actor or the use of AI; preserve session-to-record mappings and outbound telemetry.</li><li>Review API authorization for object-level access and bulk extraction paths.</li><li>Apply retention and field-minimisation rules to traveller declaration data.</li><li>Notify affected individuals using official channels and give clear guidance on suspicious follow-up messages.</li></ol>
+<p class="takeaway"><strong>Security Architect takeaway:</strong> Public-service portals should enforce authorization at the record and field level, not merely at login. A useful investigation must establish what was accessed, what was returned and what left the system.</p></section>
+
+<section class="incident" data-news-position="3" data-news-story="true" data-news-type="breach exposure"><h3 class="story-heading">3. Japan’s AMED confirms exfiltration of approximately 156,000 research-assessment files</h3>
+<p><strong>Incident overview:</strong> Japan’s Agency for Medical Research and Development (AMED) disclosed on 25 December that an unauthorized party accessed its Online Assessment System (ARS). AMED’s notice states that access occurred on 18 December, was identified on 19 December and that an external security provider’s progress report on 24 December confirmed leakage within the investigation scope. Approximately 156,000 application and assessment-related files were confirmed to have been taken. Related database information—including researcher, reviewer and staff details and evaluation records—was described as highly likely to have leaked. AMED said no secondary harm had been confirmed at that time.</p>
+<p><strong>Organization / industry:</strong> AMED, public medical research funding and programme assessment. <strong>Country:</strong> Japan. <strong>Incident occurrence:</strong> 18 December. <strong>Discovery and initial containment:</strong> 19 December; ARS external access was blocked and the system stopped by 13:38. <strong>Leakage confirmation:</strong> 24 December. <strong>Public disclosure of confirmed scope:</strong> 25 December. <strong>Status at cut-off:</strong> Investigation and affected-person notification planning continued.</p>
+<h4>Security control framework mapping</h4><div class="table-wrap"><table><thead><tr><th>Framework</th><th>Control and meaning</th><th>Relevance and defensive application</th></tr></thead><tbody>
+<tr><td>ISO/IEC 27001:2022 A.8.15 – Logging; A.8.16 – Monitoring activities</td><td>Record security events and monitor systems for anomalous behaviour.</td><td>File-level access and outbound transfer telemetry are important for identifying which proposals, reports and records were accessed or removed.</td></tr>
+<tr><td>ISO/IEC 27001:2022 A.8.12 – Data leakage prevention; A.8.3 – Information access restriction</td><td>Prevent unauthorized data transfer and restrict access to information according to business need.</td><td>Separate reviewer, programme, applicant and administrator access; monitor bulk file reads and exports.</td></tr>
+<tr><td>NIST CSF 2.0 PR.DS – Data Security; DE.AE – Adverse Event Analysis; RS.MI – Incident Mitigation</td><td>Protect data, analyse security events and contain incidents.</td><td>Use document-level access boundaries, preserve evidence, and maintain a rehearsed process for disabling external access and containing exfiltration.</td></tr>
+<tr><td>CIS Controls v8.1 3 – Data Protection; 8 – Audit Log Management; 11 – Data Recovery</td><td>Protect sensitive information, retain logs and prepare recovery capabilities.</td><td>Protect research and review records, preserve forensic logs and validate system restoration from known-clean copies.</td></tr>
+</tbody></table></div>
+<h4>Attack analysis</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Technique / assessment</th><th>Incident relevance</th></tr></thead><tbody>
+<tr><td>MITRE ATT&amp;CK</td><td>Not established from available reporting</td><td>AMED has not publicly described the initial access method, exploit, account or malware involved.</td></tr>
+<tr><td>Cyber Kill Chain</td><td>Not established from available reporting</td><td>Unauthorized access and confirmed file removal are known, but the intermediate phases and execution method are not disclosed.</td></tr>
+<tr><td>STRIDE</td><td>Information Disclosure</td><td>AMED confirmed that approximately 156,000 submitted files were taken and said related database information was highly likely to have leaked.</td></tr>
+</tbody></table></div>
+<h4 class="assessment-title">Security control gap assessment</h4>
+<p class="assessment-field"><strong>Potential concern:</strong> Access to research proposals and evaluation materials may not have been sufficiently separated by applicant, programme, reviewer or operational role.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> AMED confirmed that application and assessment-related files in the ARS database were taken; the files include research proposals and interim or final assessment materials.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Document ACLs, database role assignments, user-to-project mappings, file access logs, reviewer portal activity and access approval records.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.8.3 – Information access restriction; NIST CSF 2.0 PR.AA – Identity Management, Authentication and Access Control.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Enforce project- and document-level authorization, separate reviewer and administrator roles, and require explicit approval for bulk access or export.</p>
+<p class="assessment-field"><strong>Potential concern:</strong> Large-scale file collection may not have generated timely alerts or transfer restrictions.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> AMED’s external security provider confirmed leakage within the investigation scope on 24 December; the agency publicly quantified approximately 156,000 files.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> File-read and download audit logs, egress proxy and firewall records, endpoint telemetry, object-storage access histories, data-loss prevention alerts and cloud transfer logs.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.8.12 – Data leakage prevention; NIST CSF 2.0 DE.CM – Continuous Monitoring.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Alert on unusual file enumeration and bulk downloads, cap exports by role and use outbound controls for repositories containing sensitive research or personal data.</p>
+<p class="assessment-field"><strong>Potential concern:</strong> The incident required service shutdown; recovery and evidence preservation need to be balanced to prevent recurrence and maintain investigation integrity.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> AMED isolated an unknown file, blocked communications from the suspected source and stopped ARS external access on 19 December.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Forensic images, containment decision logs, backup integrity checks, system rebuild records, restoration test results and evidence that other AMED platforms were isolated and reviewed.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.5.24 – Information security incident management planning and preparation; NIST CSF 2.0 RS.MI – Incident Mitigation.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Maintain a tested incident playbook for external research portals, including evidence capture, controlled shutdown, clean rebuild and staged restoration.</p>
+<p><strong>GPT Opinion: Defensive recommendations</strong></p><ol class="numbered-lines"><li>Adopt document-level authorization and purpose-bound access for applications, evaluations and reviewer data.</li><li>Instrument file access and egress at a level that supports reconstruction of the exact dataset accessed or transferred.</li><li>Review whether the separate A-POST and AMS platforms share identities, keys, network paths or storage dependencies with ARS.</li><li>Exercise controlled shutdown and clean restoration of research systems without destroying forensic evidence.</li></ol>
+<p class="takeaway"><strong>Security Architect takeaway:</strong> Research portals hold high-value intellectual property and personal information together. Data isolation, least-privilege document access and file-level telemetry should be architectural requirements, not optional portal features.</p></section>
+
+<section class="incident" data-news-position="4" data-news-story="true" data-news-type="exposure"><h3 class="story-heading">4. Tokyo Gas Facility Service reports possible data leakage from a third-party ransomware incident</h3>
+<p><strong>Incident overview:</strong> Tokyo Gas Facility Service announced on 25 December that a cloud service operated by MIT System Laboratory, used for telephone reception and outsourced call-handling work, had suffered unauthorized access in a third-party ransomware incident. A service disruption was reported on 12 December, and the supplier told Tokyo Gas Facility Service on 13 December that ransomware might be involved. The company said about 650,000 customer records and 5,000 employee records—approximately 655,000 records in total—may have leaked. Email correspondence was still under review; the listed records did not include bank-account or credit-card information.</p>
+<p><strong>Organization / industry:</strong> Tokyo Gas Facility Service and supplier MIT System Laboratory; facilities, energy-related customer operations and outsourced contact-centre services. <strong>Country:</strong> Japan. <strong>Service disruption:</strong> 12 December. <strong>Supplier notification:</strong> 13 December. <strong>Public disclosure:</strong> 25 December. <strong>Status at cut-off:</strong> Leak scope and email content still under investigation; no misuse or secondary harm reported to date.</p>
+<h4>Security control framework mapping</h4><div class="table-wrap"><table><thead><tr><th>Framework</th><th>Control and meaning</th><th>Relevance and defensive application</th></tr></thead><tbody>
+<tr><td>ISO/IEC 27001:2022 A.5.19 – Information security in supplier relationships; A.5.23 – Information security for use of cloud services</td><td>Manage security requirements and risk across supplier and cloud service relationships.</td><td>Establish visibility into the provider’s controls, subcontractors, incident timelines and evidence available to the customer.</td></tr>
+<tr><td>ISO/IEC 27001:2022 A.5.21 – Managing information security in the ICT supply chain; A.5.24 – Incident management planning</td><td>Address ICT supply-chain risk and prepare coordinated incident response.</td><td>Require rapid supplier notification, forensic cooperation, customer-data impact analysis and joint recovery exercises.</td></tr>
+<tr><td>NIST CSF 2.0 GV.SC – Cybersecurity Supply Chain Risk Management; PR.DS – Data Security</td><td>Govern supplier cybersecurity risk and protect information throughout its lifecycle.</td><td>Classify which data a call-handling provider can access, restrict retention and require service-specific recovery and notification controls.</td></tr>
+<tr><td>CIS Controls v8.1 15 – Service Provider Management; 3 – Data Protection</td><td>Assess providers and protect sensitive data shared with them.</td><td>Maintain a current service-provider inventory, review independent assurance and verify contract-to-control evidence.</td></tr>
+</tbody></table></div>
+<h4>Attack analysis</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Technique / assessment</th><th>Incident relevance</th></tr></thead><tbody>
+<tr><td>MITRE ATT&amp;CK</td><td>Not established from available reporting</td><td>The company described a ransomware incident at the supplier but did not publish the initial-access method, malware family or threat-actor activity.</td></tr>
+<tr><td>Cyber Kill Chain</td><td>Not established from available reporting</td><td>The public notice reports a service disruption and possible data leakage but does not give a technical attack sequence.</td></tr>
+<tr><td>STRIDE</td><td>Information Disclosure</td><td>Personal information held by the outsourced cloud service may have been disclosed. A service disruption was also reported, but technical details do not establish a separate denial-of-service technique.</td></tr>
+</tbody></table></div>
+<h4 class="assessment-title">Security control gap assessment</h4>
+<p class="assessment-field"><strong>Potential concern:</strong> The outsourced call-handling cloud service may have held more customer or employee information, or retained it for longer, than necessary for the service.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> The 25 December notice identifies approximately 650,000 customer records, 5,000 employee records and additional email correspondence as potentially affected.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Data-processing schedules, data-flow diagrams, service account permissions, record-retention settings, mailbox access logs and the supplier’s forensic inventory of affected storage.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.5.19 – Information security in supplier relationships; A.8.12 – Data leakage prevention.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Minimise the information supplied to call-handling providers, separate customer and employee datasets and enforce retention limits with verifiable deletion evidence.</p>
+<p class="assessment-field"><strong>Potential concern:</strong> The customer organisation may have limited direct visibility into the supplier’s detection, containment and forensic evidence.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> The service disruption occurred on 12 December and the supplier notified Tokyo Gas Facility Service the next day that ransomware might be involved; the public disclosure followed on 25 December.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Supplier incident timeline, detection and containment logs, contractual notification clauses, forensic findings, data-access records and communications between provider and customer.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.5.20 – Addressing information security within supplier agreements; NIST CSF 2.0 GV.SC.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Include measurable incident-notification deadlines, access to independent forensic evidence, named escalation contacts and annual joint incident exercises in supplier agreements.</p>
+<p class="assessment-field"><strong>Potential concern:</strong> Email send-and-receive history may expose additional personal information beyond the structured records already counted.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> Tokyo Gas Facility Service said the email history may contain customer and business-partner information and that its details and volume remained under investigation.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Mailbox inventory, message-level data classification, mailbox access logs, export or forwarding events and a record-level assessment of information in message bodies and attachments.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.8.12 – Data leakage prevention; CIS Control 3 – Data Protection.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Treat shared mailboxes as sensitive data repositories, restrict access and forwarding, and include email content and attachments in supplier breach scoping.</p>
+<p><strong>GPT Opinion: Defensive recommendations</strong></p><ol class="numbered-lines"><li>Map every data item shared with outsourced contact-centre and cloud providers, including message histories and attachments.</li><li>Require suppliers to provide time-stamped incident evidence and rapid notification under contract.</li><li>Segment service accounts and customer datasets so that compromise of one service does not expose unrelated customer systems.</li><li>Verify provider backups, recovery objectives and independent testing rather than relying only on contractual statements.</li></ol>
+<p class="takeaway"><strong>Security Architect takeaway:</strong> Outsourcing moves data and operational dependency; it does not transfer accountability for the architecture. Design supplier integrations around minimum data, isolated identities and evidence-ready incident cooperation.</p></section>
+
+<section class="incident" data-news-position="5" data-news-story="true" data-news-type="vulnerability"><h3 class="story-heading">5. PaperCut warns of targeted exploitation against internet-reachable NG/MF servers</h3>
+<p><strong>Incident overview:</strong> PaperCut’s 24 December advance notice said it had received confidential briefings from security intelligence groups and Anthropic’s security research lab about complex, AI-generated multi-step attacks being developed and used against PaperCut NG/MF. The vendor said it was aware of targeted exploitation of servers reachable from the internet, but withheld the relevant CVE identifiers and technical details until a coordinated release. Fixes for versions 26.0.8 and 25.0.15 were scheduled for 29 December. PaperCut advised customers to remove internet exposure, inspect its listed indicators of compromise and prepare to install the updates promptly.</p>
+<p><strong>Product / industry:</strong> PaperCut NG/MF, enterprise print-management software used by education, government and business environments. <strong>Jurisdiction:</strong> Global product deployment. <strong>Activity status:</strong> Vendor reports targeted exploitation of internet-reachable servers; individual victims and data impact were not disclosed in this notice. <strong>Disclosure:</strong> 24 December. <strong>Patch availability at cut-off:</strong> Not yet available; scheduled for 29 December. PaperCut Hive, Pocket, Mobility Print and Print Deploy were stated to be unaffected by this notice.</p>
+<h4>Security control framework mapping</h4><div class="table-wrap"><table><thead><tr><th>Framework</th><th>Control and meaning</th><th>Relevance and defensive application</th></tr></thead><tbody>
+<tr><td>ISO/IEC 27001:2022 A.8.8 – Management of technical vulnerabilities</td><td>Identify, assess and remediate weaknesses in deployed software and services.</td><td>Maintain an accurate NG/MF version inventory and a planned maintenance window for the coordinated release.</td></tr>
+<tr><td>ISO/IEC 27001:2022 A.8.20 – Networks security; A.8.16 – Monitoring activities</td><td>Protect network services and monitor for adverse activity.</td><td>Remove direct internet reachability, restrict administrative interfaces to VPN or trusted networks and review vendor-provided indicators.</td></tr>
+<tr><td>NIST CSF 2.0 PR.PS – Platform Security; DE.CM – Continuous Monitoring</td><td>Secure platforms and continuously monitor system and network activity.</td><td>Harden the application server and centralise endpoint, network, WAF, SIEM and IDS/IPS alerts.</td></tr>
+<tr><td>CIS Controls v8.1 7 – Continuous Vulnerability Management; 12 – Network Infrastructure Management; 8 – Audit Log Management</td><td>Track vulnerabilities, manage network boundaries and retain security logs.</td><td>Identify internet-exposed installations, close unnecessary access and preserve application logs for retrospective investigation.</td></tr>
+</tbody></table></div>
+<h4>Attack analysis</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Technique / assessment</th><th>Incident relevance</th></tr></thead><tbody>
+<tr><td>MITRE ATT&amp;CK</td><td>Not established from available reporting</td><td>The vendor has not disclosed the vulnerability identifiers or technical execution details. The reference to AI-generated multi-step attacks does not establish a specific ATT&amp;CK technique.</td></tr>
+<tr><td>Cyber Kill Chain</td><td>Not established from available reporting</td><td>Targeted exploitation is reported, but the full attack path and subsequent actions are not public at the reporting cut-off.</td></tr>
+<tr><td>STRIDE</td><td>Not established from available reporting</td><td>The advisory does not provide enough incident-specific evidence to determine which system threat categories were realised in affected customer environments.</td></tr>
+</tbody></table></div>
+<h4 class="assessment-title">Security control gap assessment</h4>
+<p class="assessment-field"><strong>Potential concern:</strong> PaperCut NG/MF instances may be directly reachable from the internet or indirectly published through reverse proxies, load balancers or port forwarding.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> PaperCut says targeted exploitation of internet-reachable servers is occurring and explicitly recommends blocking inbound internet access until the fixes are released.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> External attack-surface scans, firewall and NAT rules, reverse-proxy routes, load-balancer listeners, DNS records and a list of all NG/MF deployments and versions.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.8.20 – Networks security; NIST CSF 2.0 PR.PS – Platform Security.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Block all public inbound paths to NG/MF until the vendor fix is installed; use VPN or private management access rather than relying on an obscure port or reverse proxy.</p>
+<p class="assessment-field"><strong>Potential concern:</strong> Customer environments may not have a reliable way to detect the unauthorized accounts, configuration changes or persistence indicators listed by PaperCut.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> PaperCut listed unknown administrator or user accounts, unexpected privilege changes, unfamiliar plugins, missing or edited logs, unexplained restarts and unfamiliar outbound connections as indicators to review.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Account inventories, application logs, plugin hashes and installation records, service restart history, outbound network flows, EDR alerts and SIEM/WAF/IDS events.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.8.15 – Logging; A.8.16 – Monitoring activities; CIS Control 8 – Audit Log Management.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Compare live accounts, privileges, plugins and configurations against a known-good baseline; preserve logs centrally and investigate unexpected outbound connections.</p>
+<p class="assessment-field"><strong>Potential concern:</strong> Unsupported or older deployments may not receive a direct security backport for the upcoming release.</p>
+<p class="assessment-field"><strong>Evidence available:</strong> PaperCut states that version 24 or earlier cannot technically receive the planned backported fixes and recommends upgrading to version 26 before applying the release.</p>
+<p class="assessment-field"><strong>Evidence still required:</strong> Installed version and build data, support lifecycle status, upgrade dependencies, change approvals and the organization’s patch deployment records.</p>
+<p class="assessment-field"><strong>Relevant framework control:</strong> ISO/IEC 27001:2022 A.8.8 – Management of technical vulnerabilities; CIS Control 7 – Continuous Vulnerability Management.</p>
+<p class="assessment-field"><strong>Defensive improvement:</strong> Identify unsupported instances now, schedule upgrade paths and test the update in a representative environment before broad deployment.</p>
+<p><strong>GPT Opinion: Defensive recommendations</strong></p><ol class="numbered-lines"><li>Identify every PaperCut NG/MF server and verify external reachability, including reverse-proxy and load-balancer paths.</li><li>Temporarily block public inbound access until the scheduled fixes are installed and validated.</li><li>Use PaperCut’s published indicators to review accounts, privileges, plugins, logs, restarts and outbound connections.</li><li>Prepare the supported-version upgrade and patch window; preserve evidence and rebuild from a clean baseline if compromise is suspected.</li></ol>
+<p class="takeaway"><strong>Security Architect takeaway:</strong> A self-hosted management platform at the network boundary must be treated like other high-value administrative services. Network exposure, version lifecycle, monitoring and a rehearsed patch process are complementary controls.</p></section>
+
+<h2 id="section-3">3. Five Condensed Intelligence Stories</h2>
+<div class="table-wrap"><table><thead><tr><th>News headline</th><th>What happened</th><th>Why it matters</th><th>Defensive takeaway</th></tr></thead><tbody>
+<tr data-news-position="6" data-news-story="true" data-news-type="breach exposure"><td><strong>NHG Health CRM incident affected about 1.1 million individuals</strong></td><td>NHG Health and Synapxe disclosed on 24 December that unauthorized CRM access occurred on three occasions in August and September. Names, contact details, NRIC numbers, age and administrative chronic-disease codes were accessed; medical records and financial details were held separately and were not accessed.</td><td>A vendor-supported survey service and a misused session key were under investigation, demonstrating how application integrations and session handling can affect administrative health information.</td><td>Bind sessions to device and transaction context, rotate affected session material, monitor historical access and separate administrative CRM data from clinical systems.</td></tr>
+<tr data-news-position="7" data-news-story="true" data-news-type="breach exposure"><td><strong>Nexi payment-data theft disclosed in Reuters report</strong></td><td>Reuters reported on 25 December that Nexi said unauthorized access, detected on 10 December and contained, resulted in theft of payment transaction data including card details. CVVs were affected in a limited number of cases and contact details in fewer cases; Nexi increased anti-fraud monitoring and notified authorities and card networks.</td><td>Transaction-data compromise can create downstream fraud exposure even when the underlying processing environment has been contained.</td><td>Review transaction-data access, enforce strong authentication for payment completion, coordinate fraud monitoring with issuing banks and notify affected customers promptly.</td></tr>
+<tr data-news-position="8" data-news-story="true" data-news-type="vulnerability"><td><strong>Adminer fixes pre-authentication code-execution vulnerability</strong></td><td>The Adminer maintainer published critical advisory GHSA-ppcf-545x-q33p on 25 December. Versions up to 6.3.3 were affected; 6.3.4 contains the fix. The advisory states that a visitor could run code through the login page under a set of environment prerequisites, and that the published official Docker image was affected.</td><td>Administrative database tools are high-impact targets when reachable by untrusted users; authentication checks performed after a vulnerable connection step may not provide protection.</td><td>Upgrade to 6.3.4, restrict Adminer to trusted networks, add an independent access-control layer and review access logs for suspicious login requests.</td></tr>
+<tr data-news-position="9" data-news-story="true" data-news-type="vulnerability"><td><strong>Ubuntu patches hidden Anacron backdoor</strong></td><td>Ubuntu’s USN-9926-1, published 25 December, describes CVE-2026-159651 in Anacron. A hidden backdoor in code verifying job-script hashes could potentially allow a local attacker to execute arbitrary code as an administrator. Ubuntu 26.10’s fixed package is anacron 2.3-50ubuntu1.1.</td><td>Unexpected malicious code in a standard system package can undermine host integrity and scheduled-job trust, even where the documented attack requires local access.</td><td>Inventory affected Ubuntu 26.10 hosts, apply the fixed package, verify package provenance and integrity, and review local privilege and scheduled-job activity.</td></tr>
+<tr data-news-position="10" data-news-story="true" data-news-type="exposure breach"><td><strong>Eclipse Adoptium CI compromise exposed signing and infrastructure secrets</strong></td><td>SafeDep and The Hacker News reported that compromised Adoptium bot accounts exposed CI secrets in public GitHub Actions logs on 24 December. An exposed marketplace signing key was used to sign a temporary change redirecting a Temurin 17 listing to an outside host. The change was reverted within minutes; researchers found no changed Temurin release files, and whether users received the altered listing was not established.</td><td>Compromise of build automation and release metadata can undermine software supply-chain trust even when the release binaries themselves are not shown to have changed.</td><td>Rotate exposed secrets at issuers, audit bot-account activity, require independent review for release metadata and protect CI logs and signing keys with isolated, short-lived credentials.</td></tr>
+</tbody></table></div>
+
+<h2 id="section-4">4. Cross-Incident Intelligence</h2>
+<div class="pattern-card"><h3>Pattern 1: Identity and automation credentials can turn a local foothold into broad access</h3>
+<p><strong>Related incidents:</strong> ScyllaDB Cloud; NHG Health CRM; Eclipse Adoptium CI compromise.</p>
+<p><strong>Confirmed observations:</strong> ScyllaDB reported use of stolen Jenkins and production credentials; NHG Health described a misused session key in a vendor-supported service; Adoptium researchers found CI secrets, including a marketplace signing key, exposed through public workflow logs.</p>
+<p><strong>Common security challenge:</strong> Credentials and tokens can carry privileges beyond the immediate workload, and deleting a secret from one location does not necessarily invalidate copies or tokens issued elsewhere.</p>
+<p><strong>GPT Opinion:</strong> Use short-lived workload identity, audience restriction, separate signing and deployment roles, and issuer-level revocation. Treat bot accounts and service sessions as privileged identities.</p>
+<p><strong>Detection opportunity:</strong> Alert on bot-account logins outside established automation, secrets in build logs, unusual token reuse, new administrator assignments, changes to release metadata and unexpected cloud role assumptions.</p></div>
+<div class="pattern-card"><h3>Pattern 2: Internet-facing and supplier-connected services widen the attack surface</h3>
+<p><strong>Related incidents:</strong> ScyllaDB’s internet-reachable build-monitoring endpoint; PaperCut NG/MF internet exposure; Tokyo Gas Facility Service’s outsourced cloud service; NHG Health’s vendor-supported survey integration; Adminer’s login page.</p>
+<p><strong>Confirmed observations:</strong> The incidents involve services that connect operational workloads to external networks or third parties. Public reporting identifies an SSRF weakness at ScyllaDB, active targeting of exposed PaperCut servers, unauthorized access involving vendor services at NHG and a supplier-cloud ransomware incident affecting Tokyo Gas Facility Service.</p>
+<p><strong>Common security challenge:</strong> An application can be technically separate from core systems yet still hold credentials, session keys or sensitive information that create material business risk.</p>
+<p><strong>GPT Opinion:</strong> Make exposure and data-flow inventories continuous. Apply private-by-default access, minimum supplier data, strict egress allowlists and service-specific identities.</p>
+<p><strong>Detection opportunity:</strong> Monitor new public listeners, reverse-proxy changes, unexpected server-to-server connections, unusual service-provider access, vendor account activity and bulk reads from administrative interfaces.</p></div>
+<div class="pattern-card"><h3>Pattern 3: Data discovery and evidence quality determine the real impact</h3>
+<p><strong>Related incidents:</strong> AMED ARS; Korea Customs Service; Tokyo Gas Facility Service; Nexi; NHG Health.</p>
+<p><strong>Confirmed observations:</strong> AMED confirmed removal of approximately 156,000 files; Korea Customs Service said information about an estimated 860,000 people may have been exposed while scope remained under investigation; Tokyo Gas Facility Service reported potentially affected structured records and email history still under review; Nexi reported stolen payment data; NHG reported unauthorized access to administrative personal data.</p>
+<p><strong>Common security challenge:</strong> “Accessed,” “exposed,” “downloaded” and “misused” describe different evidence states. Initial record counts may not capture attachments, message histories or downstream copies.</p>
+<p><strong>GPT Opinion:</strong> Build incident response around data lineage: identify each repository, field, copy, recipient and access path; state clearly what is known and what remains to be proven.</p>
+<p><strong>Detection opportunity:</strong> Preserve record-level read and export logs, object-store events, payment transaction access, egress telemetry and email forwarding histories before retention windows expire.</p></div>
+
+<h2 id="section-5">5. Security Action Register</h2>
+<div class="table-wrap"><table><thead><tr><th>Recommended action</th><th>Responsible team</th><th>Related incident</th><th>Expected defensive outcome</th></tr></thead><tbody>
+<tr><td>Inventory all internet-exposed management, build and administrative services; remove unnecessary public access and require VPN or private access.</td><td>Security Architecture / Infrastructure</td><td>PaperCut; Adminer; ScyllaDB</td><td>Reduces external attack paths and limits reachability of privileged services.</td></tr>
+<tr><td>Rotate credentials at issuing services, replace long-lived CI secrets with short-lived identities and review service-account scopes.</td><td>IAM / DevSecOps</td><td>ScyllaDB; Eclipse Adoptium; NHG Health</td><td>Reduces reuse of stolen or accidentally exposed credentials.</td></tr>
+<tr><td>Review cloud IAM, firewall, security-group and GitHub bot-account changes; centralise and retain immutable audit events.</td><td>Cloud Security / SOC</td><td>ScyllaDB; Eclipse Adoptium</td><td>Improves detection and reconstruction of privilege and configuration changes.</td></tr>
+<tr><td>Validate record-level access control and bulk-export monitoring for public-service and research portals.</td><td>Application Security / SOC</td><td>Korea Customs Service; AMED</td><td>Restricts unauthorized record enumeration and improves exposure scoping.</td></tr>
+<tr><td>Map supplier data flows, mailboxes, service accounts, retention and incident-notification obligations.</td><td>Vendor Risk Management / GRC</td><td>Tokyo Gas Facility Service; NHG Health</td><td>Improves visibility into outsourced data and supplier response readiness.</td></tr>
+<tr><td>Apply Adminer 6.3.4 and Ubuntu 26.10 Anacron security updates; verify deployed versions and package provenance.</td><td>Vulnerability Management / Infrastructure</td><td>Adminer; Anacron</td><td>Removes known affected software from supported environments.</td></tr>
+<tr><td>Prepare PaperCut NG/MF upgrade windows and use the vendor’s IoC list to review accounts, plugins, logs and outbound activity.</td><td>Infrastructure / SOC</td><td>PaperCut NG/MF</td><td>Reduces exposure before fixes and supports earlier compromise detection.</td></tr>
+<tr><td>Coordinate transaction-level monitoring and customer notification with payment networks and issuing banks.</td><td>Fraud Operations / Incident Response</td><td>Nexi</td><td>Reduces downstream fraud risk and accelerates customer protection.</td></tr>
+</tbody></table></div>
+
+<h2 id="section-6">6. What Evidence Would Prove the Control Failed?</h2>
+<p>The incidents reported here do not by themselves prove that a particular control was absent or ineffective. The following artefacts would help validate or disprove the control concerns identified in this report.</p>
+<div class="table-wrap"><table><thead><tr><th>Potential weakness</th><th>Evidence required</th></tr></thead><tbody>
+<tr><td>Over-privileged or reusable CI/CD credentials</td><td>Secret inventories, identity-provider token logs, issuer-side revocation records, service-account policies, Jenkins and GitHub audit logs, and role-assumption events.</td></tr>
+<tr><td>Internet-facing service exposure or unsafe request handling</td><td>External attack-surface inventories, firewall and reverse-proxy configurations, application request logs, SSRF test results and approved egress destination lists.</td></tr>
+<tr><td>Insufficient record-level authorization</td><td>Application authorization rules, user-to-record mappings, API request histories, database query logs and samples of data returned to each session.</td></tr>
+<tr><td>Inadequate detection of bulk file access or exfiltration</td><td>File-read and export logs, object-storage events, proxy and firewall egress records, DLP alerts, endpoint telemetry and SIEM coverage tests.</td></tr>
+<tr><td>Insufficient supplier oversight</td><td>Contracts, security schedules, service-provider assessments, audit evidence, incident-notification timestamps, forensic reports and data-processing records.</td></tr>
+<tr><td>Weak software release and signing-key controls</td><td>Build logs, secret-scanning results, signing-key access logs, bot-account audit events, independent approval records, artifact hashes and release-signature verification.</td></tr>
+<tr><td>Unverified patch and package integrity</td><td>Asset inventory, installed package versions, package-manager history, repository signatures, patch records and post-update verification results.</td></tr>
+</tbody></table></div>
+
+<h2 id="section-7">7. Security Architect and CISO Takeaways</h2>
+<h3>Security Architect perspective</h3>
+<ol class="numbered-lines"><li><strong>Make trust boundaries explicit.</strong> Build pipelines, outsourced SaaS, supplier cloud services, administrative portals and public APIs should have isolated identities, network paths and data scopes.</li><li><strong>Design for evidence, not just prevention.</strong> File-level telemetry, issuer-level credential audit and immutable logs are needed to determine what happened and prove that controls worked.</li><li><strong>Reduce the blast radius of privileged services.</strong> Short-lived credentials, private administration, separation of duties, least privilege and verified recovery should be built into platform architecture.</li></ol>
+<h3>CISO perspective</h3>
+<ol class="numbered-lines"><li><strong>Third-party exposure is business exposure.</strong> Contracts, security assurance and operational monitoring should reflect the sensitivity and volume of data entrusted to suppliers.</li><li><strong>Prioritise control effectiveness evidence.</strong> Ask teams to demonstrate patch coverage, credential revocation, supplier visibility and detection coverage rather than relying solely on policy statements.</li><li><strong>Prepare for holiday-period staffing constraints.</strong> Ensure incident escalation, vendor contacts, emergency change authority and patch deployment responsibilities remain covered during reduced staffing periods.</li></ol>
+
+<h2 id="section-8">8. Positive Cybersecurity Takeaway</h2>
+<p>The incidents in this report reinforce practical architectural lessons: keep privileged services private, make credentials short-lived and revocable, limit the data shared with suppliers, and preserve the telemetry needed to understand an incident. Clear reporting and coordinated disclosure also give defenders time to reduce exposure before technical details become public. Consistent implementation of these fundamentals strengthens resilience across cloud platforms, public services, research systems and enterprise applications.</p>
+
+</article></main><footer class="report-footer">CYBER INTELLIGENCE DAILY | 25 December 2026</footer><script>
+(function(){
+ const stories=Array.from(document.querySelectorAll('[data-news-story="true"]'));
+ const counts={breach:0,exposure:0,vulnerability:0};
+ stories.forEach(story=>{const types=(story.dataset.newsType||'other').toLowerCase().split(/[\s,;|]+/);
+ if(types.includes('breach')) counts.breach++;
+ if(types.includes('exposure')) counts.exposure++;
+ if(types.includes('vulnerability')) counts.vulnerability++;});
+ document.querySelectorAll('[data-counter]').forEach(el=>{const key=el.dataset.counter;const value=el.querySelector('strong');if(value&&Object.prototype.hasOwnProperty.call(counts,key))value.textContent=counts[key];});
+})();
+</script></body></html>
