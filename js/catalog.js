@@ -2,12 +2,8 @@
 window.GK_SITE_CATALOG = {
   "reports": [
     {
-      "name": "2026-12-20.html",
-      "path": "Report/2026-12-20.html"
-    },
-    {
-      "name": "2026-12-25.html",
-      "path": "Report/2026-12-25.html"
+      "name": "Cyber_Intelligence_Daily_2026-12-26.html",
+      "path": "Report/2026/12/Cyber_Intelligence_Daily_2026-12-26.html"
     },
     {
       "name": "Cyber_Intelligence_Daily_2026-12-01.html",
@@ -16,8 +12,16 @@ window.GK_SITE_CATALOG = {
   ],
   "resources": [
     {
-      "name": "SG_Security Professional.pdf",
-      "path": "Resource/Network Security/SG_Security Professional.pdf"
+      "name": "OWASP_Top_10__1719645404.pdf",
+      "path": "Resource/Cyber Security/OWASP_Top_10__1719645404.pdf"
+    },
+    {
+      "name": "25_Cybersecurity_Frameworks.pdf",
+      "path": "Resource/GRC/25_Cybersecurity_Frameworks.pdf"
+    },
+    {
+      "name": "Cisco FTD.pdf",
+      "path": "Resource/Network Security/Cisco FTD.pdf"
     }
   ]
 };
