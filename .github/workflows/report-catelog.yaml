@@ -3,7 +3,7 @@ name: Refresh report catalogs and publish GitHub Pages
 on:
   push:
     branches:
-      - uat
+      - main
     paths:
       - 'Report/**/*.html'
       - 'Report/**/*.htm'
@@ -19,7 +19,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: report-catalog-uat
+  group: report-catalog-main
   cancel-in-progress: false
 
 jobs:
@@ -29,10 +29,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout UAT branch
+      - name: Checkout main branch
         uses: actions/checkout@v4
         with:
-          ref: uat
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -52,7 +52,7 @@ jobs:
           git add reports.json js/catalog.js
           if ! git diff --cached --quiet; then
             git commit -m "Refresh report catalogs after direct GitHub report upload"
-            git push origin uat
+            git push origin main
           else
             echo "Catalogs already current."
           fi

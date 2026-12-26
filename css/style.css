@@ -46,6 +46,3 @@ footer{text-align:center;color:#5e7281;padding:28px}footer a{color:var(--teal)}
 .folder-contents{padding:0 12px 8px 20px;border-top:1px solid #edf1f3}
 .resource-file-row{padding-left:8px}
 @media(max-width:560px){.list-toolbar{align-items:stretch;flex-direction:column}.refresh-button{align-self:flex-end}.folder-contents{padding-left:10px}}
-.report-year{background:#fbfdfd}
-.report-month{margin:8px 0;background:#fff}
-.report-month>summary{padding:10px 12px;font-weight:650}
