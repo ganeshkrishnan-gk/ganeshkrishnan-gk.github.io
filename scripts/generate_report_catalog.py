@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Generate reports.json from Reports/YYYY/MM, newest report first."""
+"""Generate reports.json from Report/YYYY/MM, newest report first."""
 from pathlib import Path
 import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT_DIR = ROOT / "Reports"
+REPORT_DIR = ROOT / "Report"
 OUTPUT = ROOT / "reports.json"
 DATE_RE = re.compile(r"(20\d{2})[-_]?([01]\d)[-_]?([0-3]\d)")
 
