@@ -1,11 +1,12 @@
-name: Update Report Catalog
+name: Refresh report catalogs and hosted site
 
 on:
   push:
     branches:
       - uat
     paths:
-      - 'Reports/**'
+      - 'Report/**/*.html'
+      - 'Report/**/*.htm'
       - 'scripts/generate_report_catalog.py'
       - 'generate_catalog.py'
       - '.github/workflows/report-catelog.yaml'
@@ -14,24 +15,38 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: report-catalog-uat
+  cancel-in-progress: false
+
 jobs:
-  update-catalog:
+  refresh-catalogs:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout UAT branch
         uses: actions/checkout@v4
         with:
           ref: uat
-      - name: Generate report catalogs
-        run: |
-          python3 scripts/generate_report_catalog.py
-          python3 generate_catalog.py
-      - name: Commit updated catalogs
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Regenerate report catalog
+        run: python3 scripts/generate_report_catalog.py
+
+      - name: Regenerate website catalog
+        run: python3 generate_catalog.py
+
+      - name: Commit generated catalogs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add reports.json js/catalog.js
-          git diff --cached --quiet || (
-            git commit -m "Auto-update report catalogs"
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh report and website catalogs"
             git push origin uat
-          )
+          else
+            echo "Catalogs already current."
+          fi
