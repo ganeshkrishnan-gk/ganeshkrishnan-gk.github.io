@@ -1,0 +1,37 @@
+name: Sync Dropbox to GitHub
+
+on:
+  schedule:
+    # Runs every day at 21:30 UTC (05:30 SGT)
+    - cron: '30 21 * * *'
+  workflow_dispatch: # Allows manual testing from the Actions tab
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup rclone
+        uses: AnimMouse/setup-rclone@v1
+        with:
+          rclone_config: ${{ secrets.Cyber_Intelligence_Report_RCLONE_CONF }}
+
+      - name: Pull files from Dropbox
+        run: |
+          # Syncs the Dropbox App folder into a local 'reports' folder
+          # Use 'rclone copy' instead of 'rclone sync' if you don't want deletions mirrored
+          rclone sync dropbox:/ ./reports --exclude ".git/**"
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add .
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto-sync Dropbox files ($(date +'%Y-%m-%d'))"
+            git push
+          else
+            echo "No new changes to commit."
+          fi
