@@ -1,36 +1,70 @@
-name: Update Report Catalog
+name: Refresh report catalogs and publish GitHub Pages
 
 on:
   push:
     branches:
-      - uat
+      - main
     paths:
-      - 'Report/**'
+      - 'Report/**/*.html'
+      - 'Report/**/*.htm'
       - 'scripts/generate_report_catalog.py'
-      - '.github/workflows/report-category.yml'
+      - 'generate_catalog.py'
+      - 'js/app.js'
+      - '.github/workflows/report-catelog.yaml'
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: report-catalog-main
+  cancel-in-progress: false
 
 jobs:
-  update-catalog:
+  publish:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Checkout repository
+      - name: Checkout main branch
         uses: actions/checkout@v4
         with:
-          ref: uat
+          ref: main
 
-      - name: Generate report catalog
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Regenerate report catalog
         run: python3 scripts/generate_report_catalog.py
 
-      - name: Commit updated catalog
+      - name: Regenerate website catalog
+        run: python3 generate_catalog.py
+
+      - name: Commit refreshed catalogs
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports.json
-          git diff --cached --quiet || (
-            git commit -m "Auto-update report catalog"
-            git push origin uat
-          )
+          git add reports.json js/catalog.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh report catalogs after direct GitHub report upload"
+            git push origin main
+          else
+            echo "Catalogs already current."
+          fi
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy updated site
+        id: deployment
+        uses: actions/deploy-pages@v4
