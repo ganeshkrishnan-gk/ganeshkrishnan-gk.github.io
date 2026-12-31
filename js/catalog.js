@@ -28,6 +28,10 @@ window.GK_SITE_CATALOG = {
     {
       "name": "Cyber_Intelligence_Daily_2026-12-31.html",
       "path": "Report/2026/12/Cyber_Intelligence_Daily_2026-12-31.html"
+    },
+    {
+      "name": "Cyber_Intelligence_Daily_2027-01-01.html",
+      "path": "Report/2027/01/Cyber_Intelligence_Daily_2027-01-01.html"
     }
   ],
   "resources": [
